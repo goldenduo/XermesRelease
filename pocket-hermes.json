@@ -65,5 +65,17 @@
     "tag": "v1.0.2",
     "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
     "artifact": "hermes-agent.7z"
+  },
+  "hermes-webapp.zip": {
+    "artifact": "hermes-webapp.zip",
+    "version": "1.0.2",
+    "revision": 1,
+    "agentVersion": "1.0.2",
+    "agentCommit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "md5": "7e0e36792896f059104fefc213975900",
+    "sha256": "c9cd4ab4042209dc264e8ecf9f8a822bf82e65e40edcf6b3e5bd74165b4919a2",
+    "size": 22072921,
+    "url": "https://github.com/goldenduo/XermesRelease/releases/download/pocket-hermes-webapp-v1.0.2-r1/hermes-webapp.zip"
   }
 }
