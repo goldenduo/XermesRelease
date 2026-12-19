@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 5,
+  "product": "opencode-android",
+  "runtime": {
+    "name": "OpenCode + Web UI",
+    "version": "2.6.4",
+    "webUiVersion": "2.11.0",
+    "architecture": "arm64-v8a",
+    "incrementalLayers": true,
+    "isolatedAppRuntime": true,
+    "nodeVersion": "v24.24.0",
+    "appRuntimePrefix": "/opt/opencode-runtime",
+    "minimumAndroidVersionCode": 40
+  },
+  "layers": {
+    "lite": {
+      "rank": 0,
+      "requires": [
+        "ubuntu"
+      ],
+      "artifact": "lite.7z",
+      "features": [
+        "opencode",
+        "node-24",
+        "cloudflare-quick-tunnel",
+        "ssh",
+        "git",
+        "curl",
+        "jq",
+        "vim",
+        "isolated-app-runtime"
+      ]
+    },
+    "openchamber": {
+      "rank": 1,
+      "requires": [
+        "ubuntu",
+        "lite"
+      ],
+      "artifact": "openchamber.7z",
+      "features": [
+        "openchamber-web-ui",
+        "openchamber-version-2.11.0",
+        "isolated-app-runtime"
+      ]
+    },
+    "standard": {
+      "rank": 2,
+      "requires": [
+        "ubuntu",
+        "lite",
+        "openchamber"
+      ],
+      "artifact": "standard.7z",
+      "features": [
+        "mcp-core",
+        "playwright-api"
+      ]
+    },
+    "full": {
+      "rank": 3,
+      "requires": [
+        "ubuntu",
+        "lite",
+        "openchamber",
+        "standard"
+      ],
+      "artifact": "full.7z",
+      "features": [
+        "chromium",
+        "playwright-mcp",
+        "github-mcp",
+        "everything-mcp"
+      ]
+    }
+  },
+  "arm64-v8a-ubuntu.7z": {
+    "md5": "558e03497e315be8d9decd3c5783808d",
+    "sha256": "b5926b374f5fa24ce6e199f0aeefce81420980efcde51e4578bcdc4071c1b432",
+    "size": 22069266,
+    "url": "https://raw.githubusercontent.com/goldenduo/XermesRelease/master/202609210006/arm64-v8a/ubuntu.7z"
+  },
+  "arm64-v8a-lite.7z": {
+    "sha256": "3b26e41665f7531ed3d63932d48ce5dabe7f41c254adf95cf8bb8a1ec43a29b3",
+    "md5": "77c89db33e27ba95387ce8614581f19d",
+    "size": 449564824,
+    "url": "https://github.com/goldenduo/XermesRelease/releases/download/v2026.12.19-opencode7/arm64-v8a-lite.7z"
+  },
+  "arm64-v8a-standard.7z": {
+    "sha256": "fa029739b81754764166a1cfc311a9da38fde93908697bedbcace316c93866f8",
+    "md5": "352b582ce027103ec333daec38afb040",
+    "size": 15514778,
+    "url": "https://github.com/goldenduo/XermesRelease/releases/download/v2026.12.19-opencode7/arm64-v8a-standard.7z",
+    "overlayFormat": 1,
+    "requiresSha256": {
+      "ubuntu": "b5926b374f5fa24ce6e199f0aeefce81420980efcde51e4578bcdc4071c1b432",
+      "lite": "3b26e41665f7531ed3d63932d48ce5dabe7f41c254adf95cf8bb8a1ec43a29b3",
+      "openchamber": "36e7698017a8fbc7c63a075098e17ca243c5a91a2ea47ea2307ffcc1054b3793"
+    }
+  },
+  "arm64-v8a-full.7z": {
+    "sha256": "47bffd6cd10bb96249525cf45f04b4022e810478eea7571a07f54e457cfcb1cd",
+    "md5": "5ac29d4f978f2b3d6b9f97770716e706",
+    "size": 237200775,
+    "url": "https://github.com/goldenduo/XermesRelease/releases/download/v2026.12.19-opencode7/arm64-v8a-full.7z",
+    "overlayFormat": 1,
+    "requiresSha256": {
+      "ubuntu": "b5926b374f5fa24ce6e199f0aeefce81420980efcde51e4578bcdc4071c1b432",
+      "lite": "3b26e41665f7531ed3d63932d48ce5dabe7f41c254adf95cf8bb8a1ec43a29b3",
+      "openchamber": "36e7698017a8fbc7c63a075098e17ca243c5a91a2ea47ea2307ffcc1054b3793",
+      "standard": "fa029739b81754764166a1cfc311a9da38fde93908697bedbcace316c93866f8"
+    }
+  },
+  "arm64-v8a-openchamber.7z": {
+    "sha256": "36e7698017a8fbc7c63a075098e17ca243c5a91a2ea47ea2307ffcc1054b3793",
+    "md5": "c21802a6918e68549d867923819cbf00",
+    "size": 84742145,
+    "url": "https://github.com/goldenduo/XermesRelease/releases/download/v2026.12.19-opencode7/arm64-v8a-openchamber.7z"
+  }
+}
